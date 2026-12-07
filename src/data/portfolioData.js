@@ -1,4 +1,7 @@
 export const portfolioData = {
+  // Toggle to show/hide the Projects section and its nav links
+  showProjects: false,
+
   personal: {
     name: "Elgun Ezmemmedov",
     title: "Frontend Engineer",
@@ -6,6 +9,10 @@ export const portfolioData = {
     tagline: "5+ years building booking and payment systems with React and Next.js. Now growing into full-stack with Node.js and NestJS.",
     avatar: "/avatarr.jpeg",
     location: "Azerbaijan",
+    documents: {
+      resume: { href: "/main.pdf", fileName: "Elgun_Ezmemmedov_Resume.pdf" },
+      referenceLetter: { href: "/ref_letter.pdf", fileName: "Elgun_Ezmemmedov_Reference_Letter.pdf" }
+    },
     aboutParagraphs: [
       "I'm a frontend engineer with 5+ years of experience building production web apps with React, Next.js and TypeScript.",
       "For over four years, I worked remotely for Airport Pickups London (aplcars.com), an international airport-transfer platform, where I grew from Junior Next.js Developer to Frontend Engineer. I owned the booking and payment flows, from quote search to checkout with Stripe, PayPal and American Express.",

@@ -152,7 +152,11 @@ export default function ExperienceSection({ experiences }) {
                         className="exp-accordion-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs font-bold uppercase tracking-wider text-amber-400 hover:bg-amber-500/20 hover:border-amber-400 transition-all cursor-pointer shadow-sm"
                         aria-expanded={isExpanded}
                       >
-                        <span>{isExpanded ? "Hide Details" : "View Achievements & Tech"}</span>
+                        <span>
+                          {isExpanded ? "Hide Details" : (
+                            <>View Achievements<span className="hidden sm:inline"> & Tech</span></>
+                          )}
+                        </span>
                         {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                       </button>
 

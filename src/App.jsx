@@ -110,15 +110,18 @@ export default function App() {
             theme={theme}
             toggleTheme={toggleTheme}
             personalData={portfolioData.personal}
+            showProjects={portfolioData.showProjects}
           />
 
           {/* Right Column (Scrollable Main Content) */}
-          <main id="content" className="pt-16 lg:w-7/12 lg:py-24">
+          <main id="content" className="pt-8 lg:w-7/12 lg:pt-24 lg:pb-12">
             <AboutSection personalData={portfolioData.personal} />
             
             <ExperienceSection experiences={portfolioData.experiences} />
 
-            <ProjectsSection projects={portfolioData.projects} />
+            {portfolioData.showProjects && (
+              <ProjectsSection projects={portfolioData.projects} />
+            )}
 
             <SkillsSection skillsCategorized={portfolioData.skillsCategorized} />
 
@@ -130,7 +133,7 @@ export default function App() {
             <ContactSection personalData={portfolioData.personal} />
 
             {/* Footer */}
-            <footer className="mt-16 pb-20 text-xs text-zinc-500 lg:mt-24 lg:pb-24 border-t border-zinc-800/60 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <footer className="mt-16 pb-20 text-xs text-zinc-500 lg:pb-0 border-t border-zinc-800/60 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
               <p>
                 Built with React, Vite, and Tailwind CSS. Deployed on GitHub Pages —{' '}
                 <a
@@ -155,7 +158,11 @@ export default function App() {
       </div>
 
       {/* Floating Glassmorphic Mobile Navigation Bar */}
-      <MobileNav activeSection={activeSection} onNavClick={handleNavClick} />
+      <MobileNav
+        activeSection={activeSection}
+        onNavClick={handleNavClick}
+        showProjects={portfolioData.showProjects}
+      />
     </div>
   );
 }

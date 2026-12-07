@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Sun, Moon } from 'lucide-react';
+import { Mail, Sun, Moon, Download, FileText } from 'lucide-react';
 
 const GithubIcon = ({ className = "h-5 w-5" }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -28,7 +28,7 @@ const TelegramIcon = ({ className = "h-5 w-5" }) => (
   </svg>
 );
 
-export default function Sidebar({ activeSection, onNavClick, theme, toggleTheme, personalData }) {
+export default function Sidebar({ activeSection, onNavClick, theme, toggleTheme, personalData, showProjects = true }) {
   const navItems = [
     { id: 'about', label: 'About' },
     { id: 'experience', label: 'Experience' },
@@ -36,10 +36,10 @@ export default function Sidebar({ activeSection, onNavClick, theme, toggleTheme,
     { id: 'skills', label: 'Skills' },
     { id: 'education', label: 'Education' },
     { id: 'contact', label: 'Contact' }
-  ];
+  ].filter((item) => showProjects || item.id !== 'projects');
 
   return (
-    <aside className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-5/12 lg:flex-col lg:justify-between lg:py-16 xl:py-20">
+    <aside className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-5/12 lg:flex-col lg:py-12">
       <div>
         {/* Top Header Row with Theme Toggle */}
         <div className="flex items-center justify-between mb-6">
@@ -83,8 +83,30 @@ export default function Sidebar({ activeSection, onNavClick, theme, toggleTheme,
           {personalData.tagline}
         </p>
 
+        {/* Document downloads */}
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href={personalData.documents.resume.href}
+            download={personalData.documents.resume.fileName}
+            className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-zinc-950 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Resume
+            <span className="sr-only">(PDF)</span>
+          </a>
+          <a
+            href={personalData.documents.referenceLetter.href}
+            download={personalData.documents.referenceLetter.fileName}
+            className="inline-flex items-center gap-2 rounded-xl border border-zinc-700/50 bg-zinc-800/40 px-4 py-2.5 text-xs font-semibold text-zinc-300 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/40 hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+          >
+            <FileText className="h-4 w-4" aria-hidden="true" />
+            Reference
+            <span className="sr-only">letter (PDF)</span>
+          </a>
+        </div>
+
         {/* In-page jump navigation */}
-        <nav className="nav mt-10 xl:mt-12 hidden lg:block" aria-label="In-page jump links">
+        <nav className="nav mt-8 hidden lg:block" aria-label="In-page jump links">
           <ul className="w-max space-y-1">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -93,7 +115,7 @@ export default function Sidebar({ activeSection, onNavClick, theme, toggleTheme,
                   <a
                     href={`#${item.id}`}
                     onClick={() => onNavClick && onNavClick(item.id)}
-                    className="group flex items-center py-2.5"
+                    className="group flex items-center py-2"
                   >
                     <span
                       className={`nav-indicator mr-4 h-px transition-all duration-300 ${isActive
@@ -118,7 +140,7 @@ export default function Sidebar({ activeSection, onNavClick, theme, toggleTheme,
       </div>
 
       {/* Social Icons with Official Brand Colors */}
-      <div className="mt-12 lg:mt-0">
+      <div className="mt-5 lg:mt-8">
         <ul className="flex items-center gap-4 flex-wrap" aria-label="Social media">
           <li>
             <a
