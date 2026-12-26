@@ -1,7 +1,7 @@
 import React from 'react';
 import { User, Briefcase, Globe, FolderGit2, Wrench, GraduationCap, Mail } from 'lucide-react';
 
-export default function MobileNav({ activeSection, onNavClick, showProjects = true }) {
+export default function MobileNav({ activeSection, onNavClick, showProjects = true, showWebsites = true }) {
   const navItems = [
     { id: 'about', label: 'About', icon: <User className="h-4 w-4" /> },
     { id: 'experience', label: 'Experience', icon: <Briefcase className="h-4 w-4" /> },
@@ -10,7 +10,9 @@ export default function MobileNav({ activeSection, onNavClick, showProjects = tr
     { id: 'skills', label: 'Skills', icon: <Wrench className="h-4 w-4" /> },
     { id: 'education', label: 'Education', icon: <GraduationCap className="h-4 w-4" /> },
     { id: 'contact', label: 'Contact', icon: <Mail className="h-4 w-4" /> }
-  ].filter((item) => showProjects || item.id !== 'projects');
+  ]
+    .filter((item) => showProjects || item.id !== 'projects')
+    .filter((item) => showWebsites || item.id !== 'websites');
 
   return (
     <nav

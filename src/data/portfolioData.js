@@ -1,6 +1,9 @@
+import referenceLetterPdf from '../../documents/ref_letter.pdf';
+import { siteConfig } from '../siteConfig';
+
 export const portfolioData = {
-  // Toggle to show/hide the Projects section and its nav links
-  showProjects: false,
+  // Visibility toggles live in src/siteConfig.js
+  ...siteConfig,
 
   personal: {
     name: "Elgun Ezmemmedov",
@@ -11,6 +14,7 @@ export const portfolioData = {
     location: "Baku, Azerbaijan",
     documents: {
       resume: { href: "/Elgun_Ezmemmedov_CV.pdf", fileName: "Elgun_Ezmemmedov_CV.pdf" },
+      referenceLetter: { href: referenceLetterPdf, fileName: "Elgun_Ezmemmedov_Reference_Letter.pdf" },
       referenceNote: "Reference letter available on request"
     },
     aboutParagraphs: [
@@ -22,7 +26,7 @@ export const portfolioData = {
     ],
     stats: [
       { label: "Years of experience", value: "5+" },
-      { label: "Websites built", value: "9" },
+      { label: "Websites built", value: "10+" },
       { label: "Core Stacks", value: "React, Next.js, TypeScript, Redux" }
     ],
     social: {

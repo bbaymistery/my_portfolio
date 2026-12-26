@@ -112,6 +112,8 @@ export default function App() {
             toggleTheme={toggleTheme}
             personalData={portfolioData.personal}
             showProjects={portfolioData.showProjects}
+            showWebsites={portfolioData.showWebsites}
+            showReferenceLetter={portfolioData.showReferenceLetter}
           />
 
           {/* Right Column (Scrollable Main Content) */}
@@ -120,7 +122,9 @@ export default function App() {
             
             <ExperienceSection experiences={portfolioData.experiences} />
 
-            <WebsitesSection websites={portfolioData.websites} />
+            {portfolioData.showWebsites && (
+              <WebsitesSection websites={portfolioData.websites} />
+            )}
 
             {portfolioData.showProjects && (
               <ProjectsSection projects={portfolioData.projects} />
@@ -166,6 +170,7 @@ export default function App() {
         activeSection={activeSection}
         onNavClick={handleNavClick}
         showProjects={portfolioData.showProjects}
+        showWebsites={portfolioData.showWebsites}
       />
     </div>
   );
