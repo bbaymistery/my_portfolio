@@ -22,8 +22,8 @@ export const portfolioData = {
     ],
     stats: [
       { label: "Years of experience", value: "5+" },
-      { label: "Projects Completed", value: "10+" },
-      { label: "Core Stacks", value: "React, Next.js, TypeScript, Nest" }
+      { label: "Websites built", value: "9" },
+      { label: "Core Stacks", value: "React, Next.js, TypeScript, Redux" }
     ],
     social: {
       github: "https://github.com/bbaymistery",
@@ -90,7 +90,7 @@ export const portfolioData = {
       company: "Airport Pickups London",
       location: "London (Remote)",
       companyUrl: "https://aplcars.com",
-      description: "Since 2007, Airport Pickups London (APL) has been providing executive transfer service from all London airports.",
+      description: "Joined as a junior developer and built the booking flow, Stripe checkout and passenger forms on the company's Next.js websites.",
       bullets: [
         "Independently designed and built the UI of one of the company's websites, from layout to responsive, mobile-first components (React, Next.js, SCSS).",
         "Implemented Stripe payments in the booking checkout and built multi-step passenger-detail forms with client-side validation, reducing incomplete and incorrect booking data.",
@@ -142,6 +142,49 @@ export const portfolioData = {
         "Git",
         "Agile / Scrum"
       ]
+    }
+  ],
+
+  websites: [
+    {
+      name: "airport-pickups-london.com",
+      description: "Main booking platform: booking funnel, checkout and Manage Booking",
+      url: "https://www.airport-pickups-london.com/"
+    },
+    {
+      name: "heathrow-gatwick-transfers.com",
+      description: "I designed and built the full UI myself",
+      url: "https://heathrow-gatwick-transfers.com/"
+    },
+    {
+      name: "ai.airport-pickups-london.com",
+      description: "AI assistant with MCP integrations for Claude, ChatGPT and Gemini",
+      url: "https://ai.airport-pickups-london.com/"
+    },
+    {
+      name: "apltransfers.com",
+      description: "Multi-currency, multi-language booking site",
+      url: "https://www.apltransfers.com/"
+    },
+    {
+      name: "churchilltransfers.com",
+      description: "Booking site built on the shared platform",
+      url: "https://www.churchilltransfers.com/"
+    },
+    {
+      name: "london-heathrow.taxi",
+      description: "Booking site built on the shared platform",
+      url: "https://www.london-heathrow.taxi/"
+    },
+    {
+      name: "agency.airport-pickups-london.com",
+      description: "B2B agency portal (login required)",
+      url: "https://agency.airport-pickups-london.com/"
+    },
+    {
+      name: "agency.apltransfers.com",
+      description: "B2B agency portal for the Turkish market (login required)",
+      url: "https://agency.apltransfers.com/"
     }
   ],
 
@@ -351,7 +394,12 @@ export const portfolioData = {
       skills: [
         "LLM Integration",
         "Large Language Model Operations (LLMOps)",
-        "MCP (Model Context Protocol)",
+        "MCP (Model Context Protocol)"
+      ]
+    },
+    {
+      category: "AI tools I use",
+      skills: [
         "Antigravity",
         "Cursor",
         "Claude"
@@ -375,15 +423,8 @@ export const portfolioData = {
       period: "Sept 2016 – Jun 2020",
       bullets: [
         "Graduated with a Cumulative GPA of 3.2/4.0.",
-        "Twice awarded the Honor Certificate for outstanding academic excellence.",
-        "Utilized core university foundations in quantitative analysis, economics, and structured logic to build strong data-driven problem-solving skills that directly enhance complex frontend system architecture."
+        "Twice awarded the Honor Certificate for outstanding academic excellence."
       ]
-    },
-    {
-      degree: "High School Diploma",
-      institution: "Turkish High School",
-      period: "2013",
-      details: "High School Graduation"
     }
   ],
 

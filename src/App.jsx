@@ -3,6 +3,7 @@ import Sidebar from './components/Sidebar';
 import MobileNav from './components/MobileNav';
 import AboutSection from './components/AboutSection';
 import ExperienceSection from './components/ExperienceSection';
+import WebsitesSection from './components/WebsitesSection';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
 import EducationSection from './components/EducationSection';
@@ -45,7 +46,7 @@ export default function App() {
     const handleScroll = () => {
       if (isManualClickRef.current) return;
 
-      const sections = ['about', 'experience', 'projects', 'skills', 'education', 'contact'];
+      const sections = ['about', 'experience', 'websites', 'projects', 'skills', 'education', 'contact'];
 
       // Check if user is near bottom of page
       const scrollPosition = window.innerHeight + window.scrollY;
@@ -118,6 +119,8 @@ export default function App() {
             <AboutSection personalData={portfolioData.personal} />
             
             <ExperienceSection experiences={portfolioData.experiences} />
+
+            <WebsitesSection websites={portfolioData.websites} />
 
             {portfolioData.showProjects && (
               <ProjectsSection projects={portfolioData.projects} />

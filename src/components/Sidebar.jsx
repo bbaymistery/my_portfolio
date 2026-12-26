@@ -32,6 +32,7 @@ export default function Sidebar({ activeSection, onNavClick, theme, toggleTheme,
   const navItems = [
     { id: 'about', label: 'About' },
     { id: 'experience', label: 'Experience' },
+    { id: 'websites', label: 'Websites' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
     { id: 'education', label: 'Education' },
