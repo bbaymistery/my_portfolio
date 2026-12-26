@@ -1,7 +1,7 @@
 import React from 'react';
-import { GraduationCap, Globe } from 'lucide-react';
+import { GraduationCap, Globe, Users } from 'lucide-react';
 
-export default function EducationSection({ education, languages }) {
+export default function EducationSection({ education, languages, community }) {
   return (
     <section
       id="education"
@@ -10,7 +10,7 @@ export default function EducationSection({ education, languages }) {
     >
       <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-zinc-950/75 px-6 py-4 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
         <h2 className="text-xs font-bold uppercase tracking-widest text-amber-400">
-          Education & Languages
+          Education, Languages & Community
         </h2>
       </div>
 
@@ -83,6 +83,45 @@ export default function EducationSection({ education, languages }) {
             ))}
           </ul>
         </div>
+      </div>
+
+      {/* Community Block */}
+      <div className="mt-12">
+        <div className="flex items-center gap-2 mb-4">
+          <Users className="h-4 w-4 text-amber-400" />
+          <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-300">
+            Community
+          </h3>
+        </div>
+
+        <ul className="space-y-4">
+          {community.map((item, index) => (
+            <li key={index} className="glass-card p-5 sm:p-6">
+              <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-baseline">
+                <div>
+                  <h4 className="font-bold text-zinc-100 text-base sm:text-lg">
+                    {item.role}
+                  </h4>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block text-sm sm:text-base text-amber-400 font-semibold mt-0.5 hover:underline"
+                  >
+                    {item.name}
+                  </a>
+                  <p className="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+
+                <span className="font-mono text-xs sm:text-sm font-bold tracking-wide text-zinc-400 mt-2 sm:mt-0">
+                  {item.location} · {item.period}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

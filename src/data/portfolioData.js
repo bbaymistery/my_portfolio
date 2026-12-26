@@ -8,17 +8,17 @@ export const portfolioData = {
     subtitle: "Sakarya University Alumnus",
     tagline: "5+ years building booking and payment systems with React and Next.js. Now growing into full-stack with Node.js and NestJS.",
     avatar: "/avatarr.jpeg",
-    location: "Azerbaijan",
+    location: "Baku, Azerbaijan",
     documents: {
-      resume: { href: "/main.pdf", fileName: "Elgun_Ezmemmedov_Resume.pdf" },
-      referenceLetter: { href: "/ref_letter.pdf", fileName: "Elgun_Ezmemmedov_Reference_Letter.pdf" }
+      resume: { href: "/Elgun_Ezmemmedov_CV.pdf", fileName: "Elgun_Ezmemmedov_CV.pdf" },
+      referenceNote: "Reference letter available on request"
     },
     aboutParagraphs: [
       "I'm a frontend engineer with 5+ years of experience building production web apps with React, Next.js and TypeScript.",
       "For over four years, I worked remotely for Airport Pickups London (aplcars.com), an international airport-transfer platform, where I grew from Junior Next.js Developer to Frontend Engineer. I owned the booking and payment flows, from quote search to checkout with Stripe, PayPal and American Express.",
-      "Some things I'm proud of: a Manage Booking widget that now runs on 7 company websites, live flight tracking that keeps drivers and passengers in sync during delays, raising Lighthouse scores from 77 to 90+, and MCP integrations that let Claude, ChatGPT and Gemini fetch real transfer quotes.",
+      "Some things I'm proud of: a Manage Booking widget that now runs on 7 company websites, live flight tracking that keeps drivers and passengers in sync during delays, raising desktop Lighthouse scores from 77 to 90+, and MCP integrations that let Claude, ChatGPT and Gemini fetch real transfer quotes.",
       "I care about the people using what I build. A one-hour time zone bug in pickup times taught me that small mistakes have real costs, so I test real-world cases, not just the happy path.",
-      "I'm now growing my full-stack skills with Node.js, NestJS and PostgreSQL. I'm based in Baku (UTC+4), open to remote roles and flexible with time zones."
+      "I'm now growing my full-stack skills with Node.js, NestJS, PostgreSQL and AWS. I'm based in Baku (UTC+4), open to remote roles and flexible with time zones."
     ],
     stats: [
       { label: "Years of experience", value: "5+" },
@@ -43,16 +43,19 @@ export const portfolioData = {
       company: "Airport Pickups London",
       location: "London (Remote)",
       companyUrl: "https://aplcars.com",
-      description: "Promoted from Junior Next.js Developer. Owned the booking and payment flows of an international airport-transfer platform (aplcars.com), from quote search to checkout.",
+      description: "Promoted from Junior Next.js Developer. Owned the booking and payment flows of an international airport-transfer platform (aplcars.com), from quote search to checkout, and built and maintained 9 company websites.",
       bullets: [
-        "Owned the end-to-end 5-step booking funnel in Next.js and TypeScript: quote search, vehicle results, transfer details, payment and confirmation, with backend-driven redirects and booking state preserved across every step.",
-        "Expanded checkout to 3 payment providers by adding PayPal and American Express to Stripe, and fixed critical production checkout issues, including a PayPal pop-up failure on newer iOS versions and undelivered booking-confirmation emails.",
-        "Built a self-service Manage Booking widget used across 7 company websites: customers view, edit, pay for and cancel bookings themselves, with live re-quoting, Stripe surcharge payments and 24-hour amendment rules.",
-        "Implemented live flight tracking that recalculates pickup times from actual and estimated landing data in the arrival airport's timezone, keeping drivers and passengers in sync during delays.",
-        "Led front-end delivery of a secure B2B agency portal with authentication and data-heavy tables that update in near real time.",
-        "Raised Lighthouse scores from 77 to 90+ on a 7-language site (translations loaded dynamically from the backend API) using SSR/SSG/ISR, React Server Components, code splitting and Redux Toolkit/Zustand; implemented technical SEO (JSON-LD structured data, canonical URLs, semantic HTML) and GEO for AI-driven search.",
-        "Built MCP integrations connecting 3 LLMs (Claude, ChatGPT, Gemini) to booking workflows, powering a conversational assistant for real-time customer support.",
-        "Turned Figma designs into pixel-perfect, reusable components (Tailwind CSS, SCSS); wrote Jest, Playwright and Cypress tests, reviewed teammates' code and shipped via CI/CD to Vercel and Netlify."
+        "Owned the end-to-end 5-step booking funnel in Next.js, TypeScript and Redux Toolkit: quote search, vehicle results, transfer details, payment and confirmation. Server-rendered steps from URL parameters so pages load ready and survive a refresh, and guarded the flow against lost or duplicate bookings by warning users before leaving mid-booking and blocking back navigation after confirmation.",
+        "Set up funnel tracking for every booking step with backend session tokens, including tab closes via keepalive requests; the data showed customers dropping off at the PayPal step, traced to the PayPal pop-up not closing on certain iOS versions. After the fix, no further payment failures were reported.",
+        "Expanded checkout to 3 payment providers by adding PayPal and American Express to Stripe; protected checkout from outdated prices by re-fetching the quote before payment and blocking pickup times already in the past; fixed undelivered booking-confirmation emails.",
+        "Designed the frontend to survive API outages with CDN and local configuration fallbacks, and added centralized client-side error logging covering payment failures.",
+        "Proposed and built a single Manage Booking widget for 7 company websites instead of 7 separate implementations: agreed with the backend team on shared vehicle IDs and one common design, with per-site behavior driven by a config the backend injects for each domain. Customers view, edit, pay for and cancel bookings themselves, with live re-quoting, Stripe surcharge payments and 24-hour amendment rules.",
+        "Implemented live flight tracking that recalculates pickup times from actual and estimated landing data in the arrival airport's timezone; built as reusable custom hooks and reused inside the Manage Booking widget.",
+        "Led front-end delivery of a secure B2B agency portal with authentication and data-heavy tables that update in near real time, using list virtualization (react-window) to keep large datasets smooth to scroll.",
+        "Raised desktop Lighthouse scores from 77 to 90+, mainly by removing unused CSS and JavaScript and inlining critical CSS, plus code splitting, lazy loading, deferring live chat and extra language data until the first user interaction, HTTP caching (Cache-Control, CDN), SSR/SSG/ISR and React Server Components.",
+        "Built the multilingual SEO setup for 7 languages, including right-to-left Arabic (hreflang, canonical URLs, JSON-LD structured data), preserved about 1,700 legacy URLs with 301 redirects, and implemented GEO for AI-driven search.",
+        "Built MCP integrations connecting 3 LLMs (Claude, ChatGPT, Gemini) to booking workflows for real-time customer support.",
+        "Built reusable components from Figma designs (Tailwind CSS, SCSS), wrote Jest, Playwright and Cypress tests and shipped via CI/CD."
       ],
       technologies: [
         "Next.js",
@@ -67,6 +70,7 @@ export const portfolioData = {
         "REST APIs",
         "Technical SEO / GEO",
         "Core Web Vitals",
+        "react-window",
         "MCP (Model Context Protocol)",
         "LLM Integration",
         "Tailwind CSS",
@@ -89,12 +93,11 @@ export const portfolioData = {
       description: "Since 2007, Airport Pickups London (APL) has been providing executive transfer service from all London airports.",
       bullets: [
         "Independently designed and built the UI of one of the company's websites, from layout to responsive, mobile-first components (React, Next.js, SCSS).",
-        "Implemented Stripe payments in the booking checkout.",
-        "Built multi-step passenger-detail forms with client-side validation, reducing incomplete and incorrect booking data.",
-        "Audited an inherited codebase and refactored its Redux state structure, eliminating excessive re-renders and making the app noticeably faster.",
-        "Developed parts of the booking flow and integrated REST APIs from Node.js services.",
-        "Fixed cross-browser and iOS-specific issues such as scrolling and viewport bugs.",
-        "Wrote tests with Jest and took part in code reviews."
+        "Implemented Stripe payments in the booking checkout and built multi-step passenger-detail forms with client-side validation, reducing incomplete and incorrect booking data.",
+        "Fixed a booking-state bug in Redux: when customers went back and changed the date, new quotes were re-sorted by price and their selected vehicle silently switched to a different car. After the fix, the chosen vehicle stays the same after a re-quote.",
+        "Fixed a critical timezone bug on one of the company's websites: booking times were handled in the browser's local time instead of London time, so customers abroad saw shifted dates; refactored date handling to always use Europe/London.",
+        "Refactored an inherited Redux store: memoized selectors (createSelector) to cut excessive re-renders, computed totals in selectors instead of storing them, persisted booking state in sessionStorage so it survives page reloads, and managed the site-wide currency selection; integrated REST APIs from Node.js services with Redux Thunk.",
+        "Fixed cross-browser and iOS-specific bugs; wrote Jest tests and took part in code reviews."
       ],
       technologies: [
         "React",
@@ -102,6 +105,7 @@ export const portfolioData = {
         "JavaScript",
         "Sass / SCSS",
         "Redux",
+        "Redux Thunk",
         "Stripe",
         "REST APIs",
         "Node.js",
@@ -119,10 +123,10 @@ export const portfolioData = {
       companyUrl: "https://deirvlon.com/",
       description: "Deirvlon Technologies delivers custom software solutions, saving business time and money by ensuring a perfect fit for enterprise needs.",
       bullets: [
-        "Built the frontend of a scalable e-commerce application with React, TypeScript and Redux, translating Figma designs into pixel-perfect, responsive interfaces.",
-        "Optimised performance with a focus on Core Web Vitals, improving page load speed and rendering efficiency without compromising visual quality.",
-        "Integrated frontend components with REST and GraphQL APIs for real-time product data and a secure checkout flow.",
-        "Wrote unit and component tests with Jest and React Testing Library, and followed a structured Git workflow across the team.",
+        "Built the frontend of an e-commerce application with React, TypeScript and Redux, translating Figma designs into pixel-perfect, responsive interfaces.",
+        "Built product listing pages with filtering, sorting and search, and a shopping cart managed in Redux (add, remove and update quantities).",
+        "Improved page load speed with lazy loading of images and components, with a focus on Core Web Vitals.",
+        "Integrated REST and GraphQL APIs for real-time product data and a secure checkout flow, and wrote tests with Jest and React Testing Library.",
         "Took part in Agile/Scrum ceremonies and backlog refinement, and reviewed teammates' code to keep quality consistent."
       ],
       technologies: [
@@ -234,10 +238,11 @@ export const portfolioData = {
         "Shadcn UI / Radix Primitives",
         "Storybook",
         "Material UI (MUI)",
+        "Bootstrap",
         "Ant Design",
         "Styled Components",
         "Figma",
-        "Accessibility (WCAG 2.1)"
+        "Accessibility (WCAG 2.1 AA)"
       ]
     },
     {
@@ -248,7 +253,8 @@ export const portfolioData = {
         "Context API",
         "Redux Toolkit",
         "Redux Thunk",
-        "Zustand"
+        "Zustand",
+        "REST APIs"
       ]
     },
     {
@@ -256,11 +262,26 @@ export const portfolioData = {
       skills: [
         "SSR / SSG / ISR / RSC",
         "Streaming SSR",
+        "Hydration",
         "Partial Hydration",
+        "Code Splitting",
+        "Lazy Loading",
+        "Critical CSS",
+        "HTTP Caching (Cache-Control, CDN)",
+        "Virtualization (react-window)",
+        "API-driven Localization",
         "Technical SEO / GEO",
         "Performance Optimization",
         "Core Web Vitals",
         "Debugging & Troubleshooting"
+      ]
+    },
+    {
+      category: "Payments",
+      skills: [
+        "Stripe",
+        "PayPal",
+        "American Express"
       ]
     },
     {
@@ -274,7 +295,8 @@ export const portfolioData = {
         "JWT / OAuth2 / Auth0",
         "Message Queues",
         "WebSockets / Socket.io",
-        "GraphQL"
+        "GraphQL",
+        "Headless CMS"
       ]
     },
     {
@@ -306,7 +328,9 @@ export const portfolioData = {
         "CI/CD",
         "Version Control Systems (Git / GitHub)",
         "Docker",
-        "AWS",
+        "AWS (IAM, VPC, EC2, S3, RDS, DynamoDB, CloudWatch, Route 53)",
+        "Vercel",
+        "Netlify",
         "Cloudinary"
       ]
     },
@@ -314,6 +338,7 @@ export const portfolioData = {
       category: "Testing & Quality Assurance",
       skills: [
         "Jest",
+        "React Testing Library",
         "Cypress",
         "Playwright",
         "Unit Testing",
@@ -363,9 +388,20 @@ export const portfolioData = {
   ],
 
   languages: [
-    { name: "Azerbaijani", level: "C2" },
-    { name: "Turkish", level: "C2" },
+    { name: "Azerbaijani", level: "Native" },
+    { name: "Turkish", level: "Fluent" },
     { name: "English", level: "C1" },
-    { name: "Russian", level: "B2" }
+    { name: "Russian", level: "B1" }
+  ],
+
+  community: [
+    {
+      role: "Founder & Organizer",
+      name: "Speak Socially",
+      url: "https://www.instagram.com/speak__socially",
+      location: "Baku",
+      period: "Ongoing",
+      description: "Founded and run a language-exchange community for locals, expats and travelers; hosted 200+ events."
+    }
   ]
 };

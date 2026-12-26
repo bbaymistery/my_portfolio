@@ -128,6 +128,7 @@ export default function App() {
             <EducationSection
               education={portfolioData.education}
               languages={portfolioData.languages}
+              community={portfolioData.community}
             />
 
             <ContactSection personalData={portfolioData.personal} />
